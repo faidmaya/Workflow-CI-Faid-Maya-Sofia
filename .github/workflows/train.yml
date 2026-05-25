@@ -17,7 +17,8 @@ jobs:
           python-version: '3.9'
       - name: Install dependencies
         run: |
-          pip install mlflow scikit-learn pandas
-      - name: Run MLflow project
+          pip install mlflow scikit-learn pandas matplotlib seaborn
+      - name: Run training script
         run: |
-          mlflow run MLProject -P test_size=0.2
+          cd MLProject
+          python modelling.py --test_size 0.2
